@@ -1,0 +1,172 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>For My Dearest Janu</title>
+  <style>
+    :root{--pink:#ffd8e8;--deep:#ffb6d5;--accent:#ff7fbf;--card:#fff}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,var(--pink),#ffeef6);color:#3b2740;overflow:hidden}
+    /* floating hearts */
+    .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .heart{position:absolute;width:18px;height:18px;background:var(--deep);transform:rotate(45deg);border-radius:3px;opacity:.9}
+    .heart:before,.heart:after{content:"";position:absolute;width:18px;height:18px;background:var(--deep);border-radius:50%}
+    .heart:before{top:-9px;left:0}
+    .heart:after{left:9px;top:0}
+    @keyframes floaty{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-120vh) scale(.6);opacity:0}}
+    /* layout */
+    .app{height:100vh;display:flex;flex-direction:column}
+    .section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;box-sizing:border-box}
+    .card{max-width:920px;width:100%;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.8));border-radius:18px;box-shadow:0 10px 30px rgba(59,39,64,.08);padding:18px}
+    /* intro */
+    .intro{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+    .title{font-size:20px;font-weight:700;color:#6a2540}
+    .subtitle{font-size:14px;color:#7c4660}
+    .start-btn{background:linear-gradient(90deg,var(--accent),#ffa3d1);border:none;color:white;padding:12px 18px;border-radius:999px;font-weight:700;box-shadow:0 6px 18px rgba(255,127,191,.22)}
+    /* photos */
+    .gallery{display:flex;gap:16px;flex-wrap:nowrap;overflow:auto;padding:12px}
+    .polaroid{min-width:220px;background:var(--card);padding:12px 12px 36px;border-radius:10px;box-shadow:0 12px 24px rgba(0,0,0,.08);transform:rotate(-4deg);} 
+    .polaroid img{display:block;width:100%;height:260px;object-fit:cover;border-radius:6px}
+    .caption{margin-top:8px;font-size:13px;color:#6a3b53;text-align:center}
+    /* messages */
+    .messages{display:flex;flex-direction:column;align-items:center}
+    .msg-card{width:100%;padding:20px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff);text-align:center;box-shadow:0 10px 22px rgba(107,45,75,.06)}
+    .msg-text{font-size:18px;font-weight:600;color:#5a2d44}
+    .navs{display:flex;gap:12px;margin-top:12px}
+    .btn{background:transparent;border:1px solid rgba(90,45,68,.08);padding:8px 12px;border-radius:10px}
+    /* song */
+    .song{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .audio-frame{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+    .small{font-size:13px;color:#6a3b53}
+    /* footer */
+    .footer{font-size:15px;text-align:center;color:#6a2540}
+    /* nav arrows */
+    .nav-fixed{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px}
+    .nav-fixed button{background:var(--card);border:none;padding:10px;border-radius:12px;box-shadow:0 8px 20px rgba(59,39,64,.06)}
+    /* responsive tweaks */
+    @media (max-width:520px){.polaroid img{height:200px}.msg-text{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+  <div class="app" id="app"><!-- SECTION: Intro -->
+<section class="section" id="intro">
+  <div class="card intro">
+    <div class="title">For My Dearest Janu</div>
+    <div class="subtitle">Tap to begin, my dearest Janu 💖</div>
+    <button class="start-btn" id="startBtn">Tap to start</button>
+    <div class="small">(Tap once to enable ambient music)</div>
+  </div>
+</section>
+
+3242, [11-11-2025 10:58]
+<!-- SECTION: Photos -->
+<section class="section" id="photos">
+  <div class="card">
+    <h3 style="margin:0 0 12px 0;text-align:center">Polaroid Memories</h3>
+    <div class="gallery" id="gallery">
+      <!-- Replace the src with your uploaded images on Replit or an image URL. -->
+      <div class="polaroid"><img src="photo1.jpg" alt="Janu photo 1"><div class="caption">My Janu's smile</div></div>
+      <div class="polaroid" style="transform:rotate(6deg)"><img src="photo2.jpg" alt="Janu photo 2"><div class="caption">You & me</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: Messages -->
+<section class="section" id="messages">
+  <div class="card messages">
+    <h3 style="margin:0">Little notes for you</h3>
+    <div class="msg-card" style="margin-top:12px">
+      <div class="msg-text" id="msgText">My dearest Janu, you’re the reason my world feels beautiful every day.</div>
+    </div>
+    <div class="navs">
+      <button class="btn" id="prevMsg">Previous</button>
+      <button class="btn" id="nextMsg">Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: Song -->
+<section class="section" id="song">
+  <div class="card song">
+    <h3 style="margin:0">Ambient Song</h3>
+    <div class="small">Until I Found You — Stephen Sanchez (ambient)</div>
+    <div class="audio-frame" id="audioFrame">
+      <!-- YouTube iframe will be injected after user taps Start for autoplay gesture compliance -->
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn" id="playPause">Pause</button>
+      <button class="btn" id="muteBtn">Mute</button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: Ending -->
+<section class="section" id="ending">
+  <div class="card intro">
+    <div class="title">You’re my forever, Janu 💖</div>
+    <div class="subtitle">Thank you for being you.</div>
+    <div class="small">Made with love by Shawn</div>
+  </div>
+</section>
+
+  </div>  <!-- Manual nav buttons -->  <div class="nav-fixed">
+    <button id="upBtn" aria-label="Previous section">⬆️</button>
+    <button id="downBtn" aria-label="Next section">⬇️</button>
+  </div>  <script>
+    // Messages array (you can edit these in the code)
+    const messages = [
+      "My dearest Janu, you’re the reason my world feels beautiful every day.",
+      "Every second with you feels like a lifetime of happiness.",
+      "You’re not just in my heart — you are my heart.",
+      "I still fall for you a little more every time I see your smile.",
+      "You’re my forever, my peace, my everything. ❤️"
+    ];
+    let msgIndex = 0;
+    const msgText = document.getElementById('msgText');
+    document.getElementById('nextMsg').addEventListener('click',()=>{msgIndex=(msgIndex+1)%messages.length;msgText.textContent=messages[msgIndex]});
+    document.getElementById('prevMsg').addEventListener('click',()=>{msgIndex=(msgIndex-1+messages.length)%messages.length;msgText.textContent=messages[msgIndex]});
+
+    // Section navigation
+    const sections = Array.from(document.querySelectorAll('.section'));
+    let currentSection = 0;
+    function gotoSection(n){currentSection=Math.max(0,Math.min(sections.length-1,n));sections[currentSection].scrollIntoView({behavior:'smooth',block:'center'});}
+    document.getElementById('downBtn').addEventListener('click',()=>gotoSection(currentSection+1));
+    document.getElementById('upBtn').addEventListener('click',()=>gotoSection(currentSection-1));
+    // Update currentSection based on scroll events
+    let scrollTimeout=null;window.addEventListener('scroll',()=>{clearTimeout(scrollTimeout);scrollTimeout=setTimeout(()=>{
+      const mid = window.innerHeight/2 + window.scrollY;for(let i=0;i<sections.length;i++){const r=sections[i].getBoundingClientRect();const top=sections[i].offsetTop; if(mid>top && mid<top+sections[i].offsetHeight) currentSection=i}
+    },80)});
+
+3242, [11-11-2025 10:58]
+// Hearts generation
+    const heartsContainer = document.querySelector('.hearts');
+    function spawnHearts(n=18){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='heart';h.style.left=Math.random()*100+'%';h.style.bottom=(Math.random()*-20)+'vh';h.style.width=10+Math.random()*30+'px';h.style.height=h.style.width;h.style.animation=floaty ${8+Math.random()*8}s linear ${Math.random()*2}s forwards;h.style.opacity=0.8;heartsContainer.appendChild(h);setTimeout(()=>h.remove(),20000)}}
+    spawnHearts(22);setInterval(()=>spawnHearts(8),4000);
+
+    // Music - YouTube embed on user tap to satisfy autoplay rules
+    const YT_ID = 'GxldQ9eX2wo'; // "Until I Found You" video id
+    let iframe=null;let isPlaying=true;let isMuted=false;
+    const audioFrame = document.getElementById('audioFrame');
+    function injectYT(){ if(iframe) return; iframe=document.createElement('iframe');
+      const src = https://www.youtube.com/embed/${YT_ID}?rel=0&controls=0&showinfo=0&autoplay=1&loop=1&playlist=${YT_ID}&modestbranding=1&iv_load_policy=3;
+      iframe.src=src; iframe.width='100%'; iframe.height='100%'; iframe.allow='autoplay; encrypted-media'; iframe.setAttribute('allowfullscreen',''); audioFrame.appendChild(iframe);
+    }
+    document.getElementById('startBtn').addEventListener('click',()=>{injectYT(); gotoSection(1);});
+    // Play/Pause by replacing src with autoplay toggled (simple approach)
+    document.getElementById('playPause').addEventListener('click',()=>{
+      if(!iframe) return; if(isPlaying){iframe.src='';isPlaying=false;document.getElementById('playPause').textContent='Play'} else {injectYT();isPlaying=true;document.getElementById('playPause').textContent='Pause'}
+    });
+    // Mute toggle - not perfect due to iframe restrictions, so we approximate by reloading iframe with &mute=1 param
+    document.getElementById('muteBtn').addEventListener('click',()=>{
+      if(!iframe) return; if(!isMuted){iframe.src=https://www.youtube.com/embed/${YT_ID}?rel=0&controls=0&showinfo=0&autoplay=1&loop=1&playlist=${YT_ID}&modestbranding=1&iv_load_policy=3&mute=1;isMuted=true;document.getElementById('muteBtn').textContent='Unmute'} else {iframe.src=https://www.youtube.com/embed/${YT_ID}?rel=0&controls=0&showinfo=0&autoplay=1&loop=1&playlist=${YT_ID}&modestbranding=1&iv_load_policy=3;isMuted=false;document.getElementById('muteBtn').textContent='Mute'}
+    });
+
+    // Helpful tip: allow tap on images to view full screen
+    document.getElementById('gallery').addEventListener('click',(e)=>{const img=e.target.closest('img'); if(!img) return; const w=window.open(img.src,'_blank');});
+
+    // Instructions: replace photo1.jpg and photo2.jpg with your images in the Replit file list.
+  </script></body>
+</html>
